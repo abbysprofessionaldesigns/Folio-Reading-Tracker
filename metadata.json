@@ -1,0 +1,6 @@
+{
+  "name": "Folio Reading Tracker",
+  "description": "A personal investment folio tracker for monitoring holdings, asset allocation, cost basis, performance analytics, transactions, and watchlists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

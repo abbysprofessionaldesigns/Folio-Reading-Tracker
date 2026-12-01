@@ -1,0 +1,350 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user preferences and profile metadata for Folio Tracker",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching path userId"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "defaultCurrency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "INR", "JPY", "CAD", "AUD"],
+          "description": "Preferred base display currency"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when profile was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when profile was last updated"
+        }
+      },
+      "required": ["userId", "displayName", "defaultCurrency", "createdAt", "updatedAt"]
+    },
+    "Folio": {
+      "title": "Folio",
+      "description": "A user-owned investment portfolio or account bucket",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Portfolio display name (1-60 chars)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional notes or investment thesis (0-200 chars)"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "INR", "JPY", "CAD", "AUD"],
+          "description": "Portfolio base currency"
+        },
+        "targetGoal": {
+          "type": "number",
+          "description": "Optional target portfolio value goal (>= 0)"
+        },
+        "accentKey": {
+          "type": "string",
+          "enum": ["EMERALD", "GOLD", "SLATE", "TEAL", "COPPER", "INDIGO"],
+          "description": "Visual accent badge token"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "name", "currency", "targetGoal", "accentKey", "createdAt", "updatedAt"]
+    },
+    "Holding": {
+      "title": "Holding",
+      "description": "An individual investment position within a Folio",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "folioId": {
+          "type": "string",
+          "description": "Parent Folio document ID"
+        },
+        "symbol": {
+          "type": "string",
+          "description": "Ticker or short asset symbol (1-16 chars)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full asset name (1-80 chars)"
+        },
+        "assetClass": {
+          "type": "string",
+          "enum": ["STOCK", "ETF", "MUTUAL_FUND", "BOND", "CASH", "REAL_ESTATE", "COMMODITY"],
+          "description": "Traditional compliant asset class"
+        },
+        "sector": {
+          "type": "string",
+          "description": "Sector or category label (0-40 chars)"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Units or shares held (>= 0)"
+        },
+        "avgCost": {
+          "type": "number",
+          "description": "Average purchase cost per unit (>= 0)"
+        },
+        "currentPrice": {
+          "type": "number",
+          "description": "Current market valuation per unit (>= 0)"
+        },
+        "dividendYield": {
+          "type": "number",
+          "description": "Estimated annual dividend or interest yield percentage (0-100)"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional holding notes (0-300 chars)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "folioId",
+        "symbol",
+        "name",
+        "assetClass",
+        "quantity",
+        "avgCost",
+        "currentPrice",
+        "dividendYield",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FolioTransaction": {
+      "title": "FolioTransaction",
+      "description": "Historical investment activity ledger entry",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "folioId": {
+          "type": "string",
+          "description": "Parent Folio document ID"
+        },
+        "holdingId": {
+          "type": "string",
+          "description": "Optional linked Holding document ID"
+        },
+        "symbol": {
+          "type": "string",
+          "description": "Asset ticker or cash label (1-16 chars)"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["BUY", "SELL", "DIVIDEND", "DEPOSIT", "WITHDRAWAL"],
+          "description": "Transaction category"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Quantity transacted (>= 0)"
+        },
+        "pricePerUnit": {
+          "type": "number",
+          "description": "Unit execution price (>= 0)"
+        },
+        "fees": {
+          "type": "number",
+          "description": "Brokerage or transaction fee (>= 0)"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total cash impact (>= 0)"
+        },
+        "dateMillis": {
+          "type": "integer",
+          "description": "Transaction date as epoch milliseconds"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional transaction memo (0-300 chars)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "folioId",
+        "symbol",
+        "type",
+        "quantity",
+        "pricePerUnit",
+        "fees",
+        "totalAmount",
+        "dateMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "Prospective asset tracked for target entry pricing",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "symbol": {
+          "type": "string",
+          "description": "Ticker or asset symbol (1-16 chars)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full asset name (1-80 chars)"
+        },
+        "assetClass": {
+          "type": "string",
+          "enum": ["STOCK", "ETF", "MUTUAL_FUND", "BOND", "CASH", "REAL_ESTATE", "COMMODITY"],
+          "description": "Traditional compliant asset class"
+        },
+        "currentPrice": {
+          "type": "number",
+          "description": "Observed current price (>= 0)"
+        },
+        "targetPrice": {
+          "type": "number",
+          "description": "Desired entry target price (>= 0)"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional thesis or alert notes (0-300 chars)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "symbol",
+        "name",
+        "assetClass",
+        "currentPrice",
+        "targetPrice",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AccountDeletionRequest": {
+      "title": "AccountDeletionRequest",
+      "description": "User-submitted request to delete their account and associated cloud data",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Selected reason for requesting account deletion (1-80 chars)"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional additional feedback (0-300 chars)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "CANCELLED"],
+          "description": "Deletion request lifecycle status"
+        },
+        "deleteAllData": {
+          "type": "boolean",
+          "description": "Whether all associated folio data should be purged"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "reason", "status", "deleteAllData", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User-scoped profile and display preferences"
+    },
+    "/users/{userId}/folios/{folioId}": {
+      "schema": { "$ref": "#/entities/Folio" },
+      "description": "User-owned investment folios"
+    },
+    "/users/{userId}/holdings/{holdingId}": {
+      "schema": { "$ref": "#/entities/Holding" },
+      "description": "User-owned asset holdings belonging to a folio"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/FolioTransaction" },
+      "description": "User-owned buy, sell, dividend, deposit, and withdrawal ledger"
+    },
+    "/users/{userId}/watchlist/{watchItemId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User-owned asset watchlist"
+    },
+    "/users/{userId}/deletion_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/AccountDeletionRequest" },
+      "description": "User-owned account deletion requests"
+    }
+  }
+}

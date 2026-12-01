@@ -1,0 +1,266 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Core Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isNonNegNumber(val) {
+      return (val is int || val is float) && val >= 0 && val <= 1000000000000;
+    }
+
+    function isValidCurrency(val) {
+      return val is string && val in ['USD', 'EUR', 'GBP', 'INR', 'JPY', 'CAD', 'AUD'];
+    }
+
+    function isValidAccentKey(val) {
+      return val is string && val in ['EMERALD', 'GOLD', 'SLATE', 'TEAL', 'COPPER', 'INDIGO'];
+    }
+
+    function isValidAssetClass(val) {
+      return val is string && val in ['STOCK', 'ETF', 'MUTUAL_FUND', 'BOND', 'CASH', 'REAL_ESTATE', 'COMMODITY'];
+    }
+
+    function isValidTransactionType(val) {
+      return val is string && val in ['BUY', 'SELL', 'DIVIDEND', 'DEPOSIT', 'WITHDRAWAL'];
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['userId', 'displayName', 'defaultCurrency', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['userId', 'displayName', 'defaultCurrency', 'createdAt', 'updatedAt']) &&
+             data.userId is string && data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             isValidCurrency(data.defaultCurrency) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidFolio(data, userId) {
+      return data.keys().hasAll(['userId', 'name', 'currency', 'targetGoal', 'accentKey', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['userId', 'name', 'description', 'currency', 'targetGoal', 'accentKey', 'createdAt', 'updatedAt']) &&
+             data.userId is string && data.userId == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 60 &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 200)) &&
+             isValidCurrency(data.currency) &&
+             isNonNegNumber(data.targetGoal) &&
+             isValidAccentKey(data.accentKey) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidHolding(data, userId) {
+      return data.keys().hasAll(['userId', 'folioId', 'symbol', 'name', 'assetClass', 'quantity', 'avgCost', 'currentPrice', 'dividendYield', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['userId', 'folioId', 'symbol', 'name', 'assetClass', 'sector', 'quantity', 'avgCost', 'currentPrice', 'dividendYield', 'notes', 'createdAt', 'updatedAt']) &&
+             data.userId is string && data.userId == userId &&
+             isValidId(data.folioId) &&
+             data.symbol is string && data.symbol.size() >= 1 && data.symbol.size() <= 16 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+             isValidAssetClass(data.assetClass) &&
+             (!('sector' in data) || (data.sector is string && data.sector.size() <= 40)) &&
+             isNonNegNumber(data.quantity) &&
+             isNonNegNumber(data.avgCost) &&
+             isNonNegNumber(data.currentPrice) &&
+             (data.dividendYield is int || data.dividendYield is float) && data.dividendYield >= 0 && data.dividendYield <= 100 &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTransaction(data, userId) {
+      return data.keys().hasAll(['userId', 'folioId', 'symbol', 'type', 'quantity', 'pricePerUnit', 'fees', 'totalAmount', 'dateMillis', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['userId', 'folioId', 'holdingId', 'symbol', 'type', 'quantity', 'pricePerUnit', 'fees', 'totalAmount', 'dateMillis', 'notes', 'createdAt', 'updatedAt']) &&
+             data.userId is string && data.userId == userId &&
+             isValidId(data.folioId) &&
+             (!('holdingId' in data) || (data.holdingId is string && data.holdingId.size() <= 128 && (data.holdingId == '' || isValidId(data.holdingId)))) &&
+             data.symbol is string && data.symbol.size() >= 1 && data.symbol.size() <= 16 &&
+             isValidTransactionType(data.type) &&
+             isNonNegNumber(data.quantity) &&
+             isNonNegNumber(data.pricePerUnit) &&
+             isNonNegNumber(data.fees) &&
+             isNonNegNumber(data.totalAmount) &&
+             data.dateMillis is int && data.dateMillis > 0 && data.dateMillis <= 4102444800000 &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidWatchlistItem(data, userId) {
+      return data.keys().hasAll(['userId', 'symbol', 'name', 'assetClass', 'currentPrice', 'targetPrice', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['userId', 'symbol', 'name', 'assetClass', 'currentPrice', 'targetPrice', 'notes', 'createdAt', 'updatedAt']) &&
+             data.userId is string && data.userId == userId &&
+             data.symbol is string && data.symbol.size() >= 1 && data.symbol.size() <= 16 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+             isValidAssetClass(data.assetClass) &&
+             isNonNegNumber(data.currentPrice) &&
+             isNonNegNumber(data.targetPrice) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidDeletionRequest(data, userId) {
+      return data.keys().hasAll(['userId', 'reason', 'status', 'deleteAllData', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['userId', 'reason', 'notes', 'status', 'deleteAllData', 'createdAt', 'updatedAt']) &&
+             data.userId is string && data.userId == userId &&
+             data.reason is string && data.reason.size() >= 1 && data.reason.size() <= 80 &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+             data.status is string && data.status in ['PENDING', 'CANCELLED'] &&
+             data.deleteAllData is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function folioExists(userId, folioId) {
+      return exists(/databases/$(database)/documents/users/$(userId)/folios/$(folioId));
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'defaultCurrency', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /folios/{folioId} {
+        allow get: if isOwner(userId) && isValidId(folioId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(folioId) &&
+                         isValidFolio(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(folioId) &&
+                         isValidFolio(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'currency', 'targetGoal', 'accentKey', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(folioId);
+      }
+
+      match /holdings/{holdingId} {
+        allow get: if isOwner(userId) && isValidId(holdingId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(holdingId) &&
+                         isValidHolding(incoming(), userId) &&
+                         folioExists(userId, incoming().folioId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(holdingId) &&
+                         isValidHolding(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           // Action: Edit holding details / price / quantity
+                           (incoming().folioId == existing().folioId &&
+                            incoming().diff(existing()).affectedKeys().hasOnly(['symbol', 'name', 'assetClass', 'sector', 'quantity', 'avgCost', 'currentPrice', 'dividendYield', 'notes', 'updatedAt'])) ||
+                           // Action: Move holding to another user-owned folio
+                           (incoming().folioId != existing().folioId &&
+                            folioExists(userId, incoming().folioId) &&
+                            incoming().diff(existing()).affectedKeys().hasOnly(['folioId', 'symbol', 'name', 'assetClass', 'sector', 'quantity', 'avgCost', 'currentPrice', 'dividendYield', 'notes', 'updatedAt']))
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(holdingId);
+      }
+
+      match /transactions/{transactionId} {
+        allow get: if isOwner(userId) && isValidId(transactionId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(transactionId) &&
+                         isValidTransaction(incoming(), userId) &&
+                         folioExists(userId, incoming().folioId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(transactionId) &&
+                         isValidTransaction(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().folioId == existing().folioId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['holdingId', 'symbol', 'type', 'quantity', 'pricePerUnit', 'fees', 'totalAmount', 'dateMillis', 'notes', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(transactionId);
+      }
+
+      match /watchlist/{watchItemId} {
+        allow get: if isOwner(userId) && isValidId(watchItemId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(watchItemId) &&
+                         isValidWatchlistItem(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(watchItemId) &&
+                         isValidWatchlistItem(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['symbol', 'name', 'assetClass', 'currentPrice', 'targetPrice', 'notes', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(watchItemId);
+      }
+
+      match /deletion_requests/{requestId} {
+        allow get: if isOwner(userId) && isValidId(requestId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(requestId) &&
+                         isValidDeletionRequest(incoming(), userId) &&
+                         incoming().status == 'PENDING' &&
+                         incoming().deleteAllData == true;
+
+        allow update: if isOwner(userId) &&
+                         isValidId(requestId) &&
+                         isValidDeletionRequest(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         // Terminal state lock: only PENDING -> CANCELLED transition is permitted
+                         existing().status == 'PENDING' &&
+                         incoming().status == 'CANCELLED' &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(requestId);
+      }
+    }
+  }
+}

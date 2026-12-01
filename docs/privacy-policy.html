@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folio Reading Tracker — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --primary: #0e2a23;
+      --accent: #c59849;
+      --text: #1c1f1e;
+      --muted: #5b6360;
+      --border: #e2dfd7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--primary);
+      color: #f7f5f0;
+      padding: 28px 24px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(197, 152, 73, 0.22);
+      border: 1px solid rgba(197, 152, 73, 0.55);
+      color: #f6ebd7;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    header p {
+      margin: 0;
+      color: #d7e2de;
+      font-size: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--primary);
+    }
+    p, li {
+      font-size: 15px;
+      margin: 0 0 10px;
+    }
+    p:last-child, ul:last-child { margin-bottom: 0; }
+    ul {
+      padding-left: 20px;
+      margin: 6px 0 10px;
+    }
+    li { margin-bottom: 6px; }
+    a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">Folio Reading Tracker</span>
+      <h1>Privacy Policy</h1>
+      <p>Effective Date: December 1, 2026 • Package: com.aistudio.foliotracker.vkmqrx</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Overview</h2>
+      <p>
+        This Privacy Policy explains how <strong>Folio Reading Tracker</strong> ("the App") collects, uses,
+        stores, and protects your information. We design the App to collect only the minimum data needed to
+        authenticate your account and sync the personal folio records you choose to enter.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Information We Collect</h2>
+      <ul>
+        <li>
+          <strong>Account &amp; Authentication Information:</strong> When you sign in with Google via Firebase
+          Authentication and Android Credential Manager, we receive your unique user identifier (UID), display
+          name, and email address so you can securely access your account across sessions and devices.
+        </li>
+        <li>
+          <strong>User-Entered Folio Data:</strong> Information you voluntarily create in the App, including
+          display currency preferences, folios, holdings (symbols, asset classes, quantities, prices, cost basis,
+          dividend yield, and notes), logged transactions, watchlist items, and any account deletion requests you
+          submit.
+        </li>
+        <li>
+          <strong>Permissions Used:</strong> The App only requests standard network access (<code>INTERNET</code>)
+          to authenticate your account and sync your data with Google Cloud Firestore. The App does not access
+          your location, camera, microphone, contacts, photos, or advertising ID.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. How We Use Your Information</h2>
+      <ul>
+        <li>To sign you in and verify your identity using Google Sign-In.</li>
+        <li>To store, display, and sync your folios, holdings, transactions, and watchlist across devices.</li>
+        <li>To process your account preferences and account deletion requests.</li>
+      </ul>
+      <p>
+        We do <strong>not</strong> sell your personal data, display third-party advertisements, or share your
+        personal information with data brokers or marketing networks.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>4. Third-Party Services &amp; Data Storage</h2>
+      <p>
+        The App relies exclusively on <strong>Google Firebase</strong> infrastructure to operate:
+      </p>
+      <ul>
+        <li><strong>Firebase Authentication (Google Sign-In):</strong> Manages secure sign-in and account credentials.</li>
+        <li><strong>Cloud Firestore:</strong> Stores your synced folio records in a private, per-user document hierarchy.</li>
+      </ul>
+      <p>
+        Data is encrypted in transit (HTTPS/TLS) and at rest by Google Cloud, and protected by server-side
+        security rules that restrict all reads and writes exclusively to the authenticated account owner.
+        For more information, see the
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Data Retention &amp; Account Deletion</h2>
+      <p>
+        Your data is retained only while your account remains active. You may delete your account and all synced
+        cloud records at any time:
+      </p>
+      <ul>
+        <li>
+          <strong>In the App:</strong> Open <em>Account &amp; Preferences → Request Account Deletion</em> to
+          either submit a tracked deletion request or permanently delete your account and all data immediately.
+        </li>
+        <li>
+          <strong>On the Web:</strong> Visit our
+          <a href="./delete-account.html">Account &amp; Data Deletion Request page</a>
+          to request deletion without reinstalling the App.
+        </li>
+      </ul>
+      <p>
+        Once deletion is completed, your user profile, folios, holdings, transactions, watchlist, deletion
+        request records, and Firebase Authentication account are permanently removed and are not retained.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Children's Privacy</h2>
+      <p>
+        Folio Reading Tracker is not directed to children under the age of 13, and we do not knowingly collect
+        personal information from children under 13. If you believe a child has provided personal information,
+        please contact us so we can promptly delete the account and associated data.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes in the App or legal requirements.
+        Any updates will be posted on this page with an updated effective date.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Contact Us</h2>
+      <!-- Replace YOUR_SUPPORT_EMAIL@example.com with your Play Console developer support email before publishing -->
+      <p>
+        If you have questions about this Privacy Policy or your data rights, please contact us at:
+        <a href="mailto:YOUR_SUPPORT_EMAIL@example.com">YOUR_SUPPORT_EMAIL@example.com</a>.
+      </p>
+    </section>
+
+    <footer>
+      Folio Reading Tracker • <a href="./delete-account.html">Account Deletion Request</a>
+    </footer>
+  </main>
+</body>
+</html>

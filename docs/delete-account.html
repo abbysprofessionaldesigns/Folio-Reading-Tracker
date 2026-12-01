@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folio Reading Tracker — Account &amp; Data Deletion Request</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --primary: #0e2a23;
+      --accent: #c59849;
+      --danger: #b3261e;
+      --text: #1c1f1e;
+      --muted: #5b6360;
+      --border: #e2dfd7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--primary);
+      color: #f7f5f0;
+      padding: 28px 24px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(197, 152, 73, 0.22);
+      border: 1px solid rgba(197, 152, 73, 0.55);
+      color: #f6ebd7;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    header p {
+      margin: 0;
+      color: #d7e2de;
+      font-size: 15px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--primary);
+    }
+    p, li {
+      font-size: 15px;
+      color: var(--text);
+    }
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    ul, ol {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+    li { margin-bottom: 6px; }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin: 14px 0 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fcfbf8;
+      color: var(--text);
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.94; }
+    .notice {
+      background: #fdf2f2;
+      border: 1px solid #f2c6c4;
+      color: #7a1c17;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">Folio Reading Tracker</span>
+      <h1>Account &amp; Data Deletion Request</h1>
+      <p>Request permanent removal of your Folio Reading Tracker account and all synced cloud data.</p>
+    </header>
+
+    <section class="card">
+      <h2>Option 1: Delete Immediately Inside the App</h2>
+      <p>If you still have <strong>Folio Reading Tracker</strong> installed on your Android device, you can delete your account right away:</p>
+      <ol>
+        <li>Open <strong>Folio Reading Tracker</strong> and sign in with your Google account.</li>
+        <li>Tap the <strong>Account</strong> icon in the top bar to open <em>Account &amp; Preferences</em>.</li>
+        <li>Under <em>Account &amp; Data Privacy</em>, tap <strong>Request Account Deletion</strong>.</li>
+        <li>Choose either <strong>Submit Deletion Request</strong> or type <code>DELETE</code> and tap <strong>Delete Account &amp; Data Now</strong> for immediate removal.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Option 2: Request Account Deletion via Web</h2>
+      <p class="muted">No longer have the app installed? Complete the form below to send a deletion request directly to our support team.</p>
+
+      <!-- Replace YOUR_SUPPORT_EMAIL@example.com with your Play Console developer support email before publishing -->
+      <form id="deletionForm">
+        <label for="email">Google Account Email Used in Folio Reading Tracker</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com" />
+
+        <label for="reason">Reason for Deletion (Optional)</label>
+        <select id="reason" name="reason">
+          <option value="No longer using the app">No longer using the app</option>
+          <option value="Privacy concerns">Privacy concerns</option>
+          <option value="Switching to another tool">Switching to another tool</option>
+          <option value="Starting fresh">Starting fresh</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="notes">Additional Details (Optional)</label>
+        <textarea id="notes" name="notes" placeholder="Any extra notes or confirmation reference ID..."></textarea>
+
+        <button type="submit">Send Account Deletion Request</button>
+      </form>
+      <p id="statusMsg" class="muted" style="margin-top: 12px;"></p>
+    </section>
+
+    <section class="card">
+      <h2>What Data Is Deleted &amp; Retention Period</h2>
+      <ul>
+        <li><strong>Deleted permanently:</strong> Your user profile, all folios, holdings, logged transactions, watchlist items, deletion request logs, and Firebase Authentication account record.</li>
+        <li><strong>Data retained:</strong> None. No personal portfolio data is retained after deletion completes.</li>
+        <li><strong>Processing timeline:</strong> In-app immediate deletions are completed right away. Web and email deletion requests are verified and permanently completed within <strong>30 days</strong>.</li>
+      </ul>
+      <div class="notice">
+        Account deletion is permanent and cannot be undone once processed.
+      </div>
+    </section>
+
+    <footer>
+      Folio Reading Tracker • <a href="./privacy-policy.html" style="color: #0e2a23; font-weight: 600;">Privacy Policy</a>
+    </footer>
+  </main>
+
+  <script>
+    const SUPPORT_EMAIL = "YOUR_SUPPORT_EMAIL@example.com";
+    document.getElementById("deletionForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const reason = document.getElementById("reason").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      const subject = encodeURIComponent("Account Deletion Request — Folio Reading Tracker");
+      const bodyLines = [
+        "Please permanently delete my Folio Reading Tracker account and all associated cloud data.",
+        "",
+        "Account Email: " + email,
+        "Reason: " + reason
+      ];
+      if (notes) {
+        bodyLines.push("Additional Notes: " + notes);
+      }
+      const mailtoUrl = "mailto:" + SUPPORT_EMAIL + "?subject=" + subject + "&body=" + encodeURIComponent(bodyLines.join("\n"));
+      window.location.href = mailtoUrl;
+
+      document.getElementById("statusMsg").textContent =
+        "Your email app should open with a pre-filled deletion request to " + SUPPORT_EMAIL +
+        ". If it didn't open, please email " + SUPPORT_EMAIL + " directly from the Google account you used in the app.";
+    });
+  </script>
+</body>
+</html>
